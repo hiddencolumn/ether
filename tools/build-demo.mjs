@@ -37,7 +37,7 @@ export function buildDemo(){
 @media(max-width:600px){#demoNote{font-size:14px;margin-bottom:10px}#exitReplay{font-size:13px;padding:6px 8px}#demoSource{min-height:35px;padding:4px 10px}}
 @media(max-width:380px){#transport .recordId b{font-size:12px}#exitReplay{font-size:12px}}
 </style>`);
-  replace('<div class="row buttons"><div id="link"',`<div class="row buttons"><a href="https://github.com/hiddencolumn/ether" id="demoSource" rel="noopener noreferrer" target="_blank">GitHub</a><div id="link"`);
+  replace('<div class="row buttons"><div id="link"',`<div class="row buttons"><a href="https://github.com/jimiplouffe/ether" id="demoSource" rel="noopener noreferrer" target="_blank">GitHub</a><div id="link"`);
   replace('</header>',`</header>
 <p id="demoNote" aria-live="polite"></p>`);
   replace('<b>CSV replay</b>','<b id="sampleName">Recorded session</b>');
@@ -59,14 +59,12 @@ function sample(example) {
   text('sampleName',example?'Synthetic alert':'Real recording');
   text('exitReplay',example?'Show recording':'Try alert example');
   $('exitReplay').title=example?'Return to the original recording':'Show a simulated increase at 2452 MHz';
-  $('speed').value=example?'4':'16';
+  $('speed').value='1';
   if(example){
     $('demoNote').textContent='This simulated recording adds activity at 2452 MHz. Drag the timeline back to 1:00, then press Play to see the alert appear.';
     jumpTo(capture.rows.findIndex(row=>row.offset>=77000)+1);
   }else{
-    $('demoNote').innerHTML='<strong>2.4 GHz around one desk.</strong> A repurposed Logitech USB receiver recorded 1,534 sweeps in under six minutes. Select a column to inspect it or press Play to replay the session.';
-    changeView('sweeps');
-    $('peakHit').click();
+    $('demoNote').innerHTML='<strong>2.4 GHz around one desk.</strong> A repurposed Logitech USB receiver recorded 1,534 sweeps in under six minutes. Press Play to watch in real time, or choose Sweeps to inspect individual readings.';
   }
 }
 $('exitReplay').onclick=()=>sample(!synthetic);

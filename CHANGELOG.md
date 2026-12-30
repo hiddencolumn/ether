@@ -3,7 +3,7 @@
 ## 2.1.1 · 2026-12-30
 
 - Added [receiver identification and shopping guidance](docs/windows.md#finding-a-receiver), including what the read-only stock check can verify.
-- Published a [replay-only demo](https://ether-radio-replay.plouffe11.chatgpt.site) with the original recording and a clearly labeled synthetic alert. Build it locally with `node tools/build-demo.mjs`.
+- Published a [replay-only demo](https://projectether.org) with the original recording and a clearly labeled synthetic alert. Build it locally with `node tools/build-demo.mjs`.
 - Added [agent instructions](AGENTS.md), a [replication checklist](docs/replication.md), a build report form and a tested frequency-ranking example.
 - Extended offline checks for the demo and analysis tools. The downloadable dashboard, installer, archived images and C reference are unchanged.
 

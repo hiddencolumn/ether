@@ -2,7 +2,7 @@
 
 **See when the 2.4 GHz band around your desk gets busy.** ETHER pairs a small, receive-only radio meter with a single HTML dashboard. It plots activity by frequency, learns a local baseline and highlights changes that persist.
 
-[Try the interactive replay](https://ether-radio-replay.plouffe11.chatgpt.site) · [Download ZIP](https://github.com/hiddencolumn/ether/archive/refs/heads/main.zip) · [Find a receiver](docs/windows.md#finding-a-receiver) · [Windows setup](docs/windows.md) · [Agent guide](AGENTS.md)
+[Try the interactive replay](https://projectether.org) · [Download ZIP](https://github.com/jimiplouffe/ether/archive/refs/heads/main.zip) · [Find a receiver](docs/windows.md#finding-a-receiver) · [Windows setup](docs/windows.md) · [Agent guide](AGENTS.md)
 
 ## Which file should I open?
 
@@ -12,7 +12,7 @@ For the local version, extract the ZIP first. Keep both HTML files together.
 | --- | --- |
 | A spare **Logitech Unifying C-U0007** and a Windows PC | Check the [model and firmware requirements](docs/windows.md#check-the-receiver). Open `Install-ETHER.html` in desktop Chrome or Edge and choose **Check receiver**. This first check only reads the version. No compiler, driver installation or soldering is needed. |
 | An existing ETHER Meter | Skip the installer. Open `ETHER-v2.html` in desktop Chrome or Edge on Windows and choose **Connect meter**. [Live instructions](docs/using-ether.md#connect-a-working-meter) |
-| No receiver | [Open the demo](https://ether-radio-replay.plouffe11.chatgpt.site) on your phone or computer. You can also [replay both examples offline](#try-it-in-a-minute). |
+| No receiver | [Open the demo](https://projectether.org) on your phone or computer. You can also [replay both examples offline](#try-it-in-a-minute). |
 
 **Before buying a receiver**, look for **C-U0007** printed on the receiver. The only tested spare ran **12.03 B0025** with bootloader field **02.15**. The orange logo alone cannot tell you this. [Where to look and what to ask the seller](docs/windows.md#finding-a-receiver).
 

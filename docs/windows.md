@@ -1,6 +1,6 @@
 # Turn a spare C-U0007 into an ETHER meter
 
-[Download the project ZIP](https://github.com/hiddencolumn/ether/archive/refs/heads/main.zip) · [Use an existing meter](using-ether.md#connect-a-working-meter) · [See the original build](build-story.md)
+[Download the project ZIP](https://github.com/jimiplouffe/ether/archive/refs/heads/main.zip) · [Use an existing meter](using-ether.md#connect-a-working-meter) · [See the original build](build-story.md)
 
 You need one matching spare, a Windows PC and desktop Chrome or Edge with WebHID enabled. The ZIP includes both meter applications. You can do this offline after downloading it. There is no compiler, driver installer, administrator prompt, PowerShell script or soldering step.
 

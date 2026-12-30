@@ -25,3 +25,7 @@ test('The built-in recording and alert example match the published samples', () 
   });
   assert.ok(script.includes('Synthetic alert') && script.includes('Real recording'));
 });
+
+test('The public replay links directly to the project repository', () => {
+  assert.ok(page.includes('href="https://github.com/jimiplouffe/ether" id="demoSource"'));
+});

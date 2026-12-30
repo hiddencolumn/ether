@@ -7,7 +7,7 @@ body:
       value: |
         Stopped at a version check? That is useful too. Never repeat an erase to complete this form.
         Please remove personal details, serial numbers, USB paths and timestamps. Keep raw logs and private recordings local.
-        For a security concern, use [SECURITY.md](https://github.com/hiddencolumn/ether/blob/main/SECURITY.md).
+        For a security concern, use [SECURITY.md](https://github.com/jimiplouffe/ether/blob/main/SECURITY.md).
   - type: dropdown
     id: stage
     attributes:

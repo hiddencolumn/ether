@@ -4,14 +4,14 @@
 
 ## First run without hardware
 
-1. Extract the [public project ZIP](https://github.com/hiddencolumn/ether/archive/refs/heads/main.zip). Keep the two HTML files beside the `examples` folder.
+1. Extract the [public project ZIP](https://github.com/jimiplouffe/ether/archive/refs/heads/main.zip). Keep the two HTML files beside the `examples` folder.
 2. Open `ETHER-v2.html` locally. Choose **Open CSV**, then `examples/first-session.csv`. Select **Sweeps → All saved**. Check for **1,534 sweeps, 593 hits, 0 gaps**. **Peak sweep** should select sweep 1,304 with seven hits.
 3. Choose **End replay** and load `examples/step-change.csv`. At 1:00 the sample is quiet. At 1:17 look for an increase at 2452 MHz. This example uses synthetic data.
 4. To try the example extension with Node.js 22 or newer, run `node tools/top-frequencies.mjs examples/first-session.csv` from the project folder. Expect **316 hits** across the three busiest centers. The percentage gives the share of detected hits. It cannot establish how long the band was occupied.
 
 ## Give an agent its first task
 
-Point a coding agent at [hiddencolumn/ether](https://github.com/hiddencolumn/ether) and give it this prompt.
+Point a coding agent at [jimiplouffe/ether](https://github.com/jimiplouffe/ether) and give it this prompt.
 
 > Read AGENTS.md and reproduce both sample results offline. Run the tests. Add a small test for a recording with a sequence gap. Explain how the dashboard handles it and show the test result. Leave the installer, firmware and USB devices alone.
 
@@ -30,7 +30,7 @@ Record which steps actually happened. A stopped check is useful evidence. Never 
 
 ### Share the result
 
-Use the [build report form](https://github.com/hiddencolumn/ether/issues/new?template=replication.yml) or copy these fields into a project issue.
+Use the [build report form](https://github.com/jimiplouffe/ether/issues/new?template=replication.yml) or copy these fields into a project issue.
 
 ```text
 Project commit or ZIP date

@@ -11,8 +11,8 @@
 
 ## Versioned downloads
 
-Use a fresh tag such as `v2.1.1` at the reviewed commit. Keep published tags fixed. Include the version, changes, hardware requirements and known limitations in [the GitHub release](https://github.com/hiddencolumn/ether/releases). Keep both HTML files together in the source ZIP.
+Use a fresh tag such as `v2.1.1` at the reviewed commit. Keep published tags fixed. Include the version, changes, hardware requirements and known limitations in [the GitHub release](https://github.com/jimiplouffe/ether/releases). Keep both HTML files together in the source ZIP.
 
-For v2.1.1, the [checks workflow](../.github/workflows/checks.yml) includes a one-time release job scoped to the release commit message, previous revision and main branch in this repository. It runs only after both checks pass. Only that job has write permission. It uses GitHub’s generated source archives and executes no project code. Future releases need their own deliberate publishing step.
+The [checks workflow](../.github/workflows/checks.yml) runs read-only tests. The one-time job that published v2.1.1 has been retired. Publish future releases from the reviewed commit in [jimiplouffe/ether](https://github.com/jimiplouffe/ether).
 
 After publishing, download the ZIP without signing in. Follow the [replication checklist](replication.md) from the extracted directory. Verify the real recording and the synthetic alert. A successful replay cannot establish receiver compatibility. Use [build reports](replication.md#share-the-result) to document any independent physical results.
