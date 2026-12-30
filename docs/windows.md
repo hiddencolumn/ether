@@ -9,12 +9,31 @@ You need one matching spare, a Windows PC and desktop Chrome or Edge with WebHID
 
 The separate steps worked on **one** physical receiver. This combined installer has only been tested with simulated USB devices. Its direct transition from stock firmware to A2.1 skips the two unsuccessful development builds. That shortcut still needs a physical test.
 
+[Find a spare](#finding-a-receiver) · [Read the stock version](#check-the-receiver) · [Trial](#install-and-observe-the-trial) · [Continuous mode](#make-it-continuous) · [Troubleshooting](#if-something-stops)
+
+## Finding a receiver
+
+Look through spare mouse and keyboard receivers first. With the spare unplugged, check both sides of the metal USB plug and the housing. Use a phone camera to magnify the tiny model marking. Look for **C-U0007**. [Logitech’s identification guide](https://support.logi.com/hc/en-001/articles/7565042135959-USB-Wireless-Receiver-Pairing-and-Troubleshooting) shows that the **C-U0008** also carries the orange Unifying logo. C-U0008, Bolt and generic 2.4 GHz receivers are outside this project’s tested profile.
+
+- **Shopping in the US?** [Search eBay for the C-U0007](https://www.ebay.com/sch/i.html?_nkw=Logitech+%22C-U0007%22+Unifying+receiver) or [see an example listing](https://www.ebay.com/itm/362954955524). Listings can change. The example names the model but gives no firmware guarantee.
+- **Before ordering**, ask for a photo of the actual unit’s model marking. If the seller knows the firmware, look for **12.03 B0025** and bootloader field **02.15**. A Windows hardware ID ending in `REV_1203` is only a clue. It cannot confirm the build, bootloader or chip.
+- **Once you have it**, the first three steps below let you check the stock version without writing or entering update mode. Stop there if you only want to check compatibility. A passing stock check still leaves separate updater checks before any erase.
+
+<details>
+<summary>Optional Windows check before using the installer</summary>
+
+Open Device Manager and look for the spare under **Universal Serial Bus controllers**. Right-click its entry and select **Properties → Details → Hardware Ids**. The original spare showed `USB\VID_046D&PID_C52B&REV_1203`. This is only a preliminary check. If you cannot tell which entry belongs to the spare, skip this step. [Microsoft’s hardware ID guide](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hardware-ids) explains where to find the field.
+
+</details>
+
+Already have a working ETHER meter? [Open the dashboard directly](using-ether.md#connect-a-working-meter).
+
 ## Check the receiver
 
 1. Read the model printed on the receiver. Use a **Logitech Unifying C-U0007** you own. Set up a separate keyboard and pointer first. Unplug all other receivers and test devices. Keep your PC plugged into power and awake. Close other receiver software, updaters and ETHER tabs after any ongoing operations finish.
 2. Right-click the ZIP and choose **Extract All**. Keep both HTML files in the same folder. Open **Install-ETHER.html** from that folder in desktop Chrome or Edge. The GitHub preview cannot run it. Only use an unmodified copy from a trusted source.
 3. Plug the spare directly into the PC. Choose **Check receiver** and select the spare. This step reads the stock version. You can stop here without changing anything.
-4. If the version matches, confirm the setup and choose **Enter update mode**. Anything paired to this receiver will stop responding. Keep it in the same port. Choose **Check updater** and select the Logitech updater. The name changes because Windows sees a different USB interface. No firmware has been erased yet.
+4. **Only if you intend to continue** and the version matches, confirm the setup and choose **Enter update mode**. Anything paired to this receiver will stop responding. Keep it in the same port. Choose **Check updater** and select the Logitech updater. The name changes because Windows sees a different USB interface. No firmware has been erased yet.
 
 | What to check | Original spare | How it is checked |
 | --- | --- | --- |
@@ -27,7 +46,7 @@ The separate steps worked on **one** physical receiver. This combined installer 
 | Controller | Nordic `nRF24LU1+ rev. A` | Read from the updater |
 | Application area | `0000–67FF`, 512-byte blocks | Read from the updater |
 
-The Windows hardware ID of the original receiver also showed `REV_1203`. WebHID checks the actual firmware fields. The two bootloader strings come from different interfaces. If the profile differs, **stop**. Do not downgrade a receiver, change a driver or override a check. The installer cannot distinguish physically identical units. It only knows about devices the browser is allowed to see.
+WebHID checks the actual firmware fields. The two bootloader strings come from different interfaces. If the profile differs, **stop**. Do not downgrade a receiver, change a driver or override a check. The installer cannot distinguish physically identical units. It only knows about devices the browser is allowed to see.
 
 ## Install and observe the trial
 
@@ -58,7 +77,7 @@ On future runs, open **ETHER-v2.html** directly. The dashboard has no firmware-w
 | Sensor fault, early disconnect or no returning updater | Save the log. A matching USB name alone cannot prove that measurements worked. Do not repeat a completed write. |
 | Setup tab closed after flashing | If an ETHER meter appears, try the read-only dashboard. An updater alone cannot prove the prior transfer succeeded. Do not restart a partial application. |
 
-For a report, include the failed step, browser version, Windows version and the last few status lines. Remove timestamps, serial numbers, USB instance paths, personal names and unrelated device information before sharing. See [security reporting](../SECURITY.md).
+For an [independent build report](replication.md#independent-physical-check), include the failed step, browser version, Windows version and the last few status lines. Remove timestamps, serial numbers, USB instance paths, personal names and unrelated device information before sharing. See [security reporting](../SECURITY.md).
 
 ## What the installer contains
 

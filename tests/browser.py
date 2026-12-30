@@ -98,6 +98,27 @@ def smoke(browser, width, height):
         click("#showHistory")
         expect(page.locator("#historyView")).to_be_visible()
         narrow()
+    # Check the optional replay bundle after running node tools/build-demo.mjs.
+    demo=ROOT/"dist/index.html"
+    if demo.exists():
+        page.goto(demo.as_uri())
+        check("#sampleName","Real recording")
+        check("#sxTotal","593")
+        check("#sweepName","Sweep #1,304")
+        expect(page.locator("#connect")).to_be_hidden()
+        narrow()
+        click("#exitReplay")
+        check("#sampleName","Synthetic alert")
+        expect(page.locator("#incident")).to_contain_text("2452 MHz increased")
+        narrow()
+        click("#exitReplay")
+        check("#sweep","1,534")
+        click("#play")
+        check("#status","Playing")
+        click("#play")
+        check("#status","Replay")
+        narrow()
+        print(f"PASS {width}×{height} · replay bundle, switch samples, play and pause")
     context.close()
     assert not errors,errors
     print(f"PASS {width}×{height} · playback, layout, simulated WebHID, export and history")

@@ -12,16 +12,20 @@ The easiest first contribution is something you can demonstrate with the two [ex
 
 ## Checks
 
-Run from the repository root with [Node.js](https://nodejs.org/en/download) 22 or newer. The first two commands need only Node. Installer tests run against a simulated receiver with no USB access. The native simulations use a C99 compiler. The final command uses [SDCC](firmware/README.md).
+Run from the repository root with [Node.js](https://nodejs.org/en/download) 22 or newer. The first four commands need only Node. Installer tests run against a simulated receiver with no USB access. The native simulations use a C99 compiler. The final command uses [SDCC](firmware/README.md).
 
 ```sh
-node --test tests/dashboard.test.mjs tests/installer.test.mjs
+node --test
 node tools/summarize.mjs examples/first-session.csv
+node tools/top-frequencies.mjs examples/first-session.csv
+node tools/build-demo.mjs
 node tools/firmware.mjs
 node tools/firmware.mjs --sdcc
 ```
 
 The CLI and tests use the inline scripts in the local checkout. Review code from untrusted branches before executing it. If you move model definitions, update [the module boundaries](tools/model.mjs) with the same change.
+
+The replay builder writes `dist/index.html` using both published examples. Keep this generated file out of Git. If you change the dashboard, rebuild it before the browser checks. See [AGENTS.md](AGENTS.md) for sample outputs.
 
 ### Optional browser checks
 
@@ -33,7 +37,7 @@ python -m playwright install chromium
 python tests/browser.py
 ```
 
-Set `ETHER_CHROMIUM` to the browser executable to use an existing local Chromium. The test supplies an in-memory WebHID device before loading the app. It checks desktop and phone-width layouts, both example replays, CSV error handling, duplicate sequences, gaps, invalid reports, export and re-import. Phone-width layout tests do not establish mobile WebHID support.
+Set `ETHER_CHROMIUM` to the browser executable to use an existing local Chromium. The test supplies an in-memory WebHID device before loading the app. It checks desktop and phone-width layouts, both example replays, CSV error handling, duplicate sequences, gaps, invalid reports, export and re-import. When `dist/index.html` is present, the same check exercises the replay and switches between samples. Phone-width layout tests do not establish mobile WebHID support.
 
 ### Before sending a change
 

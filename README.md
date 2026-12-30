@@ -2,17 +2,19 @@
 
 **See when the 2.4 GHz band around your desk gets busy.** ETHER pairs a small, receive-only radio meter with a single HTML dashboard. It plots activity by frequency, learns a local baseline and highlights changes that persist.
 
-[Download ZIP](https://github.com/hiddencolumn/ether/archive/refs/heads/main.zip) · [Windows setup](docs/windows.md) · [Try a recording](#try-it-in-a-minute) · [Build story](docs/build-story.md) · [C source](firmware/README.md)
+[Try the interactive replay](https://ether-radio-replay.plouffe11.chatgpt.site) · [Download ZIP](https://github.com/hiddencolumn/ether/archive/refs/heads/main.zip) · [Find a receiver](docs/windows.md#finding-a-receiver) · [Windows setup](docs/windows.md) · [Agent guide](AGENTS.md)
 
 ## Which file should I open?
 
-Extract the ZIP first. Keep both HTML files together.
+For the local version, extract the ZIP first. Keep both HTML files together.
 
 | What you have | Where to start |
 | --- | --- |
-| A spare **Logitech Unifying C-U0007** and a Windows PC | Read the [Windows guide](docs/windows.md). Open `Install-ETHER.html` in desktop Chrome or Edge and choose **Check receiver**. This first check only reads the version. No compiler, driver installation or soldering is needed. |
-| An existing ETHER Meter | Open [ETHER-v2.html](ETHER-v2.html) and choose **Connect meter**. Skip the installer. |
-| Just a computer | Open [ETHER-v2.html](ETHER-v2.html) and try the [recorded session](#try-it-in-a-minute). |
+| A spare **Logitech Unifying C-U0007** and a Windows PC | Check the [model and firmware requirements](docs/windows.md#check-the-receiver). Open `Install-ETHER.html` in desktop Chrome or Edge and choose **Check receiver**. This first check only reads the version. No compiler, driver installation or soldering is needed. |
+| An existing ETHER Meter | Skip the installer. Open `ETHER-v2.html` in desktop Chrome or Edge on Windows and choose **Connect meter**. [Live instructions](docs/using-ether.md#connect-a-working-meter) |
+| No receiver | [Open the demo](https://ether-radio-replay.plouffe11.chatgpt.site) on your phone or computer. You can also [replay both examples offline](#try-it-in-a-minute). |
+
+**Before buying a receiver**, look for **C-U0007** printed on the receiver. The only tested spare ran **12.03 B0025** with bootloader field **02.15**. The orange logo alone cannot tell you this. [Where to look and what to ask the seller](docs/windows.md#finding-a-receiver).
 
 > [!WARNING]
 > **Experimental conversion for one specific revision.** The first write erases the Logitech application, even for the 90-second trial. You can permanently lose the receiver and its pairings. There is no automatic restore. Both meter builds ran on one spare. The combined Windows installer has been tested with simulated USB devices only.
@@ -29,28 +31,19 @@ Extract the ZIP first. Keep both HTML files together.
 4. Select **Sweeps → All saved**. Expect **1,534 sweeps, 593 hits and 0 gaps**. Choose **Peak sweep** to inspect sweep 1,304, which recorded seven hits.
 5. Return to **Monitor** and press **Play** to watch from the beginning. Try **16×** to see the full session in about 22 seconds.
 
-You can do all of this offline without a receiver, compiler, driver, account or server.
+Replay needs no receiver, compiler, driver, account or server. [Learn how to read the graphs](docs/using-ether.md#replay-first).
 
 ## Make an alert happen
 
-Choose **End replay**, open [examples/step-change.csv](examples/step-change.csv) and drag the time slider to **1:17**. This **synthetic** recording adds a repeatable signal at 2452 MHz. Look for the amber bar and the change in the room indicator. Scrub back to 1:00 to see the quiet period.
+In the online demo, select **Try alert example**. In the downloaded dashboard, choose **End replay**, open [examples/step-change.csv](examples/step-change.csv) and drag the time slider to **1:17**. This **synthetic** recording adds a repeatable signal at 2452 MHz. Look for the amber bar and the change in the room indicator. Scrub back to 1:00 to see the quiet period.
 
 ![Standard sensitivity showing an increase at 2452 MHz in the synthetic example](docs/images/change.png)
 
 ## What works with hardware?
 
-| Starting point | What you can do |
-| --- | --- |
-| Just a computer | Replay both examples, explore the graphs and change the analysis code. |
-| An existing ETHER Meter | Use **Connect meter** in desktop Chrome or Edge on Windows. Train activity patterns, inspect live reports, set alerts and export data. |
-| A matching stock receiver | [Check the full model and version requirements](docs/windows.md#check-the-receiver). The experimental setup wizard installs the A2.1 trial first. It requires valid sweeps and a matching updater before offering continuous mode. |
-| A compatible development board | Study and build the [firmware reference](firmware/README.md) and implement the [report format](docs/protocol.md). Validate the board and its recovery path independently. |
+The [original build](docs/build-story.md) used a **Nordic nRF24LU1+ rev. A** inside one Logitech C-U0007. The [Windows installer](docs/windows.md) checks the receiver, installs the A2.1 trial after confirmation and requires valid sweeps and a returning updater before offering continuous mode. An installed meter can stream to the dashboard, train activity patterns and export CSVs.
 
-The original build used one spare **Logitech Unifying C-U0007** with a **Nordic nRF24LU1+ rev. A**. Replacing its application ended its normal mouse and keyboard function. The public C reference reconstructs the measurement path. It has been checked offline and has not been installed on that receiver.
-
-> **Hardware caution**
->
-> Reprogramming can permanently disable a receiver. There is no verified general recovery path for the dedicated unit. The dashboard recognizes the prototype’s shared [1209:0001 test ID](https://pid.codes/1209/0001/). Use that ID only for private tests. Hardware distributed to others needs its own authorized ID and a matching dashboard filter.
+The [C reference](firmware/README.md) reconstructs the measurement path for developers. It compiles offline and produces a different binary from the two archived builds in the installer. The reference build has only been tested in software. For another board, start with the [report format](docs/protocol.md). The prototype uses the shared [1209:0001 test ID](https://pid.codes/1209/0001/) for private tests. Hardware distributed to others needs its own authorized ID and matching dashboard filter.
 
 ## What a hit means
 
@@ -60,6 +53,8 @@ That gives you a way to compare receiver positions, investigate a mouse dropout 
 
 ## Build on it
 
+Start with [AGENTS.md](AGENTS.md) for a code map and expected outputs. The [replication checklist](docs/replication.md) includes a task you can give an AI coding agent and a separate checklist for a person testing a receiver.
+
 | File or directory | Start here to… |
 | --- | --- |
 | [Install-ETHER.html](Install-ETHER.html) | Inspect the separate Windows setup wizard, its two fixed builds and the [simulated USB tests](tests/installer.test.mjs). |
@@ -67,20 +62,23 @@ That gives you a way to compare receiver positions, investigate a mouse dropout 
 | [examples](examples/README.md) | Understand the recordings and reproduce a result. |
 | [firmware](firmware/README.md) | Build the C reference with SDCC or run it against simulated peripherals. |
 | [docs/protocol.md](docs/protocol.md) | Write a compatible CSV exporter or interpret an input report. |
-| [tools](tools/summarize.mjs) | Analyze either recording from a terminal using the dashboard’s own model. |
+| [summarize.mjs](tools/summarize.mjs) | Analyze either recording from a terminal using the dashboard’s own model. |
+| [top-frequencies.mjs](tools/top-frequencies.mjs) | Rank frequencies by total hits. The top three in the real sample account for 316 of 593 hits. |
+| [build-demo.mjs](tools/build-demo.mjs) | Generate a standalone replay with the two samples and no device access. |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Change the code, refresh the script hash and run the tests. |
 
 With [Node.js](https://nodejs.org/en/download) 22 or newer, run these from the repository root. No npm install is needed.
 
 ```sh
 node tools/summarize.mjs examples/first-session.csv
-node --test tests/dashboard.test.mjs tests/installer.test.mjs
+node tools/top-frequencies.mjs examples/first-session.csv
+node --test
 ```
 
 ## Privacy and license
 
 Both files run locally. Only the separate, opt-in installer can replace receiver firmware. The dashboard reads the meter. It can store room preferences, learned patterns, alerts and activity summaries in the browser. Exports can contain timestamps. Read [the data guide](docs/using-ether.md#what-stays-on-the-computer) before sharing a recording.
 
-[MIT license](LICENSE) · [Security reporting](SECURITY.md) · [Changes](CHANGELOG.md) · [GitHub setup and releases](docs/maintaining.md)
+[MIT license](LICENSE) · [Security reporting](SECURITY.md) · [Changes](CHANGELOG.md) · [Maintainer checklist](docs/maintaining.md)
 
 An independent project. Product names identify the hardware used in the experiment. No affiliation with Logitech or Nordic Semiconductor is implied.

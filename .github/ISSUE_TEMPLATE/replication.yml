@@ -1,0 +1,48 @@
+name: Build report
+description: Tell us how far you got with an ETHER recording or a spare receiver.
+title: "[Build] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Stopped at a version check? That is useful too. Never repeat an erase to complete this form.
+        Please remove personal details, serial numbers, USB paths and timestamps. Keep raw logs and private recordings local.
+        For a security concern, use [SECURITY.md](https://github.com/hiddencolumn/ether/blob/main/SECURITY.md).
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Furthest step reached
+      options:
+        - Replay only
+        - Stock receiver check
+        - First updater check
+        - Trial installation or readings
+        - Return to updater
+        - Continuous mode
+        - Live readings past two minutes
+        - Export and replay from a live meter
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Package version or commit, operating system and browser
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Receiver model and stock firmware if known
+      description: Skip for replay. Mark simulated devices as simulated.
+  - type: textarea
+    id: observations
+    attributes:
+      label: What worked and where did you stop?
+      description: Include any mismatch, trial behavior, run duration, sweep count or gaps you observed.
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Which step needed extra help?
+      description: Mention any extra equipment or missing instructions.
