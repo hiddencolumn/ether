@@ -1,6 +1,6 @@
 # Security and privacy
 
-The maintained source is the V2 dashboard, its offline tools and the reference firmware on the default branch. Private prototype installers and third-party firmware are outside this project.
+The maintained software includes the V2 dashboard, its offline tools, the reference firmware and the [experimental Windows installer](docs/windows.md). The installer is the only page that can replace a device application. Third-party firmware and historical troubleshooting utilities are excluded.
 
 ## Reporting a problem
 
@@ -14,4 +14,6 @@ Include the affected revision, OS, browser or compiler, expected behavior and a 
 - The dashboard expects one input-only collection. The test USB ID is shared and is insufficient to identify a device. Only grant access to the prototype you intend to use.
 - CSV and JSON exports can reveal activity and dates. Browser-local storage is accessible to others using the same browser profile. Backups need the same care as the underlying data.
 - Use equipment you own or have permission to test. Avoid drawing conclusions about people or device identities from radio activity.
-- This repository includes no receiver installer or recovery image. A compiled binary is insufficient evidence that a hardware change is reversible.
+- The installer is limited to the documented stock and updater identities, with two fixed ETHER images. It accepts no user-selected firmware. Distinct devices may have identical identifiers. Only connect the intended spare, even if other devices are absent from the browser picker.
+- Check the [file fingerprints](docs/windows.md#file-integrity) against a trusted copy. A checksum inside a modified file cannot establish its origin. The USB transfer has no independent flash readback.
+- There is no automatic recovery, factory image or verified Windows rollback. A failed change can permanently disable the receiver. Never sell or distribute hardware using the shared private test ID.

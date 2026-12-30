@@ -2,7 +2,20 @@
 
 **See when the 2.4 GHz band around your desk gets busy.** ETHER pairs a small, receive-only radio meter with a single HTML dashboard. It plots activity by frequency, learns a local baseline and highlights changes that persist.
 
-[Try a recording](#try-it-in-a-minute) · [Connect a meter](docs/using-ether.md) · [Read the build story](docs/build-story.md) · [Explore the C source](firmware/README.md) · [Contribute](CONTRIBUTING.md)
+[Download ZIP](https://github.com/hiddencolumn/ether/archive/refs/heads/main.zip) · [Windows setup](docs/windows.md) · [Try a recording](#try-it-in-a-minute) · [Build story](docs/build-story.md) · [C source](firmware/README.md)
+
+## Which file should I open?
+
+Extract the ZIP first. Keep both HTML files together.
+
+| What you have | Where to start |
+| --- | --- |
+| A spare **Logitech Unifying C-U0007** and a Windows PC | Read the [Windows guide](docs/windows.md). Open `Install-ETHER.html` in desktop Chrome or Edge and choose **Check receiver**. This first check only reads the version. No compiler, driver installation or soldering is needed. |
+| An existing ETHER Meter | Open [ETHER-v2.html](ETHER-v2.html) and choose **Connect meter**. Skip the installer. |
+| Just a computer | Open [ETHER-v2.html](ETHER-v2.html) and try the [recorded session](#try-it-in-a-minute). |
+
+> [!WARNING]
+> **Experimental conversion for one specific revision.** The first write erases the Logitech application, even for the 90-second trial. You can permanently lose the receiver and its pairings. There is no automatic restore. Both meter builds ran on one spare. The combined Windows installer has been tested with simulated USB devices only.
 
 ![The V2 sweep explorer showing 593 threshold hits across 1,534 real sweeps](docs/images/sweeps.png)
 
@@ -30,7 +43,7 @@ Choose **End replay**, open [examples/step-change.csv](examples/step-change.csv)
 | --- | --- |
 | Just a computer | Replay both examples, explore the graphs and change the analysis code. |
 | An existing ETHER Meter | Use **Connect meter** in desktop Chrome or Edge on Windows. Train activity patterns, inspect live reports, set alerts and export data. |
-| A stock Logitech receiver | Read the [hardware history](docs/build-story.md) first. A stock mouse receiver does not send ETHER measurements. This package contains no installer. |
+| A matching stock receiver | [Check the full model and version requirements](docs/windows.md#check-the-receiver). The experimental setup wizard installs the A2.1 trial first. It requires valid sweeps and a matching updater before offering continuous mode. |
 | A compatible development board | Study and build the [firmware reference](firmware/README.md) and implement the [report format](docs/protocol.md). Validate the board and its recovery path independently. |
 
 The original build used one spare **Logitech Unifying C-U0007** with a **Nordic nRF24LU1+ rev. A**. Replacing its application ended its normal mouse and keyboard function. The public C reference reconstructs the measurement path. It has been checked offline and has not been installed on that receiver.
@@ -49,6 +62,7 @@ That gives you a way to compare receiver positions, investigate a mouse dropout 
 
 | File or directory | Start here to… |
 | --- | --- |
+| [Install-ETHER.html](Install-ETHER.html) | Inspect the separate Windows setup wizard, its two fixed builds and the [simulated USB tests](tests/installer.test.mjs). |
 | [ETHER-v2.html](ETHER-v2.html) | Change the UI, detector, pattern scoring or sound. The HTML file is the source. |
 | [examples](examples/README.md) | Understand the recordings and reproduce a result. |
 | [firmware](firmware/README.md) | Build the C reference with SDCC or run it against simulated peripherals. |
@@ -60,12 +74,12 @@ With [Node.js](https://nodejs.org/en/download) 22 or newer, run these from the r
 
 ```sh
 node tools/summarize.mjs examples/first-session.csv
-node --test tests/dashboard.test.mjs
+node --test tests/dashboard.test.mjs tests/installer.test.mjs
 ```
 
 ## Privacy and license
 
-The dashboard runs locally. It can store room preferences, learned patterns, alerts and activity summaries in the browser. Exports can contain timestamps. Read [the data guide](docs/using-ether.md#what-stays-on-the-computer) before sharing a recording.
+Both files run locally. Only the separate, opt-in installer can replace receiver firmware. The dashboard reads the meter. It can store room preferences, learned patterns, alerts and activity summaries in the browser. Exports can contain timestamps. Read [the data guide](docs/using-ether.md#what-stays-on-the-computer) before sharing a recording.
 
 [MIT license](LICENSE) · [Security reporting](SECURITY.md) · [Changes](CHANGELOG.md) · [GitHub setup and releases](docs/maintaining.md)
 

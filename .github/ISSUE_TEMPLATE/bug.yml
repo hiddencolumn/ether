@@ -16,6 +16,7 @@ body:
         - Live meter or WebHID
         - Alerts or training
         - Layout or accessibility
+        - Windows receiver setup
         - Firmware or offline tooling
         - Documentation
     validations:

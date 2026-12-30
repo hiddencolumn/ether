@@ -43,6 +43,6 @@ The most useful lesson came from a later session. I walked into the office with 
 
 ## What someone else can reproduce
 
-You can reproduce the dashboard, replay both examples and test the C meter using a simulated radio and USB controller. The [reference source](../firmware/README.md) explains the changes made when turning the bench work into readable C. The original private installers, receiver-specific update logic and vendor software are outside this release.
+You can reproduce the dashboard, replay both examples and test the C meter using a simulated radio and USB controller. The [reference source](../firmware/README.md) explains the changes made when turning the bench work into readable C. The [Windows installer](windows.md) combines the original stock check with the two working ETHER images. It skips A1.1 and A2, which were debugging steps. I tested the individual stages on one spare. The new combined path from stock directly to A2.1 has only been simulated. The [installer notes](windows.md#what-the-installer-contains) identify exactly which applications it carries. Logitech firmware is excluded.
 
 [Run your own comparison](using-ether.md#try-a-controlled-comparison) · [Return to the project](../README.md)

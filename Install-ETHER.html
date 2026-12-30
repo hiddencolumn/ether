@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-yzzfe0272Ho94RY79xQoUl9CeUX+/7Pt8kpTTGwLwuY='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ETHER • Windows receiver setup</title>
+<style>
+:root{--mint:#8aefcd;--ink:#edf6f8;--muted:#a4b8c2;--line:#2b424d;--amber:#ffd19a;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 45% -40%,#153d43 0,transparent 57%),#091319;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+main{width:min(816px,100%);margin:auto;padding:32px 28px}
+header,footer,.brand,.actions,.row,.toolbar{display:flex;align-items:center;gap:12px}header,footer,.row{justify-content:space-between}
+header{margin:0 0 30px}.brand{letter-spacing:.14em;font-size:20px;font-weight:750}.brand svg{width:34px;stroke:var(--mint)}
+.tag,.kicker,footer,.row,ol{font:12px/1.45 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--muted)}
+.tag{font-size:11px;border:1px solid #705940;padding:5px 9px;border-radius:6px;color:var(--amber)}
+h1,h2,p{margin:0}h1{font-size:clamp(31px,4vw,41px);letter-spacing:-.04em;font-weight:640;line-height:1.18;margin-bottom:9px}h2{font-size:24px;line-height:1.28;letter-spacing:-.025em;margin:9px 0}
+p{color:#bbced5;line-height:1.55}strong{color:var(--ink)}.intro{max-width:680px}
+ol{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0;margin:27px 0 15px;list-style:none}li{padding-top:9px;border-top:3px solid var(--line)}
+li[data-progress="done"]{border-color:#477e77;color:#b2d5d1}li[data-progress="current"]{border-color:var(--mint);color:var(--mint)}
+section,details{background:#101e27;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+section{margin-bottom:14px;padding:25px 27px}.kicker{color:var(--mint)}
+[data-tone="warn"] .kicker,[data-tone="warn"] h2{color:var(--amber)}[data-tone="good"] h2{color:var(--mint)}
+#note{margin-top:16px;background:#2a251e;border:1px solid #594731;color:#ffdbad;border-radius:10px;padding:12px 15px;font-size:14px}
+#risk{display:flex;gap:11px;align-items:flex-start;cursor:pointer;margin-top:19px;font-size:15px}#ok{accent-color:var(--mint);width:19px;height:19px;margin:2px 0;flex:none}
+#confirmBox{display:block;margin-top:14px}#code{font:700 16px var(--mono);color:var(--amber)}
+#phrase{width:100%;font:17px var(--mono);background:#09151b;color:var(--ink);border-radius:8px;border:1px solid #50676d;padding:11px 13px;margin-top:8px}
+.actions,.toolbar{flex-wrap:wrap}.actions{margin-top:22px}
+button,a{font:650 15px/1.35 "Segoe UI",system-ui,sans-serif;padding:12px 17px;border-radius:9px;border:1px solid transparent;background:var(--mint);color:#092d27;cursor:pointer;text-decoration:none}
+button:enabled:hover,a:hover{filter:brightness(1.07)}button:disabled{opacity:.53;cursor:default}
+.secondary{border-color:#38515d;background:#152832;color:var(--ink)}
+.danger{background:var(--amber);color:#351e04}
+:focus-visible{outline:3px solid #9adfff;outline-offset:3px}
+#progressBox,#sampleBox{margin:18px 0 0}progress{width:100%;height:14px;accent-color:var(--mint)}
+#counts{font:13px var(--mono);color:#c6dae0}
+#sampleBox{background:#0a171f;padding:16px;border-radius:10px}.row{flex-wrap:wrap}#sweeps{color:var(--mint)}
+#bars{display:grid;grid-template-columns:repeat(42,1fr);gap:2px;align-items:end;height:64px;background:linear-gradient(transparent 49%,#192f38 49%,#192f38 51%,transparent 51%);border-bottom:1px solid var(--line);margin:10px 0 6px}
+#bars i{background:var(--mint);min-height:1px}
+details{margin:12px 0;border-radius:12px}summary{padding:14px 18px;cursor:pointer;font-size:15px;font-weight:600}
+.inside{padding:2px 18px 16px;font-size:14px}.inside p+p{margin-top:10px}.toolbar{margin-bottom:10px}.toolbar button{padding:7px 13px;font-size:13px}
+pre{margin:0;background:#09151c;color:#b6cdd6;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;max-height:230px;overflow:auto;border-radius:8px;font:13px/1.6 var(--mono)}
+footer{font-size:11px;margin-top:18px;letter-spacing:.02em;flex-wrap:wrap}#hint,#note,h2{overflow-wrap:anywhere}
+@media(max-width:550px){main{padding:20px 14px}header{margin-bottom:22px}.brand{font-size:17px;gap:7px}.brand svg{width:28px}.tag{font-size:10px}ol,.row,footer{font-size:10px;letter-spacing:0}li span{display:none}section{padding:18px}h2{font-size:22px}.actions>*{width:100%;text-align:center}#bars{gap:1px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke-width="3.2" aria-hidden="true"><path d="M3 16v5m6-12v18m6-24v30m6-21v13m6-17v20m6-13v6"/></svg>ETHER</div><span class="tag">Experimental · Windows</span></header>
+<h1>Set up a 2.4 GHz meter</h1>
+<p class="intro">For one spare <strong>Logitech Unifying C-U0007</strong>. Check compatibility first, run a 90-second trial, then decide whether to dedicate the receiver to ETHER.</p>
+<ol aria-label="Receiver setup">
+<li id="step0"><span>01 / </span>Receiver</li>
+<li id="step1"><span>02 / </span>Trial</li>
+<li id="step2"><span>03 / </span>Continuous</li>
+<li id="step3"><span>04 / </span>Live</li>
+</ol>
+<section id="panel">
+<div role="status" aria-live="polite" aria-atomic="true">
+<div class="kicker" id="stage">Local verification</div>
+<h2 id="title">Checking both images…</h2>
+<p id="hint">If this screen remains here, stop. Use an unmodified copy in desktop Chrome or Edge.</p>
+<p id="note" hidden></p>
+</div>
+<noscript>Setup requires JavaScript and WebHID in desktop Chrome or Edge on Windows.</noscript>
+<div id="sampleBox" hidden>
+<div class="row"><span id="sweeps"></span><span id="hits"></span></div>
+<div id="bars" aria-hidden="true"></div><div class="row"><span>2400 MHz</span><span>2482 MHz</span></div>
+</div>
+<div id="progressBox" hidden><label id="counts" for="progress"></label><progress id="progress" max="1" value="0"></progress></div>
+<label id="risk" hidden><input type="checkbox" autocomplete="off" id="ok"><span id="consent"></span></label>
+<label id="confirmBox" hidden for="phrase">Type <strong id="code"></strong> to enable the erase button.
+<input id="phrase" autocomplete="off" maxlength="22" spellcheck="false" disabled></label>
+<div class="actions" id="actions" hidden>
+<button id="primary" disabled>Check receiver</button><button id="cancel" class="secondary" hidden>Cancel</button>
+<a id="dashboard" href="./ETHER-v2.html" hidden>Open ETHER V2</a>
+</div>
+</section>
+<details id="details">
+<summary>Session log</summary>
+<div class="inside"><div class="toolbar"><button id="copy" class="secondary">Copy log</button><button id="save" class="secondary">Save log</button></div>
+<pre id="log">ETHER  /  Windows setup  /  C-U0007  /  UTC</pre></div>
+</details>
+<details>
+<summary>Before you start</summary>
+<div class="inside">
+<p><strong>Use a spare you can lose.</strong> Even the trial replaces Logitech firmware. Pairings may be lost. A failure can permanently disable the receiver. There is no backup or automatic restore. The continuous build may require external hardware to change again.</p>
+<p>Use independent controls. Unplug other receivers and test devices. Close other ETHER tabs, receiver utilities and updaters after any active work finishes. Use a direct, powered port and keep this PC awake and plugged in. Keep this tab open and visible.</p>
+<p><strong>One prototype worked.</strong> The combined installation sequence has been simulated. It still needs independent hardware testing. Only use this for a private experiment on your own receiver. Never sell or distribute a device with the shared 1209:0001 test ID.</p>
+</div>
+</details>
+<details>
+<summary>Receiver versions and troubleshooting</summary>
+<div class="inside">
+<p>Only the original 046D:C52B profile with firmware 12.03 B0025 and field 02.15 is eligible. The updater must report 046D:AAAA, BOT01.02_B0015, nRF24LU1+ rev. A and the exact application range. The browser can see only devices you allow. It cannot distinguish identical spares.</p>
+<p>After switching modes the device name changes. Wait about ten seconds for Windows, then use the picker for the current step. An empty list on its own does not mean a failed write.</p>
+<p><strong>Interrupted write?</strong> Keep the receiver connected and the computer awake. Save the log. Do not restart a partial application, try another file or run another updater. If you already have a working ETHER meter, close setup and use ETHER-v2.html.</p>
+</div>
+</details>
+<footer><span>Private hardware experiment</span><span>Local only · WebHID</span></footer>
+</main>
+<script>
+'use strict';
+(() => {
+// A private test on one user-owned receiver. The common 1209:0001 ID cannot
+// identify a unit. Never distribute hardware with this shared test identity.
+const normal=0xc52b, update=0xaaaa, vid=0x046d, expected='12.03 B0025 / 02.15';
+const appLimit=26624, exactLoader='BOT01.02_B0015', exactChip='nRF24LU1+ rev. A';
+const el=id=>document.getElementById(id);
+const main=el('primary'), cancel=el('cancel'), phrase=el('phrase'), ok=el('ok');
+const hx=(v,n=2)=>v.toString(16).toUpperCase().padStart(n,'0');
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const assertion=(v,why)=>{if(!v)throw new Error(why)};
+const log=msg=>{
+  const l=el('log');
+  l.textContent+='\n'+new Date().toISOString().slice(11,23)+'Z  '+msg;
+  l.scrollTop=l.scrollHeight;
+  el('copy').textContent='Copy log';
+};
+
+// Archived ETHER applications, in order. No imported firmware, networking,
+// user-supplied addresses or user-selectable application data.
+const trial = Object.freeze({length:3602, digest:'8365c9c776509506096de392019c8e81759a7183ddc2d14a9144dad77e3b6f90',
+  data:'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'});
+const continuous = Object.freeze({length:3630, digest:'887fd3eaa5c331f24fc3f4021b46ea97ab69ab253e6a49a046dffd149d0873b9',
+  data:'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'});
+
+const crc=bytes=>{
+ let v=65535;
+ for(const b of bytes){v^=b<<8;for(let j=0;j<8;++j)v=((v<<1)^(v&32768?4129:0))&65535}
+ return v;
+};
+async function digest(bytes){
+ const ab=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(ab),b=>hx(b)).join('').toLowerCase();
+}
+function plan(b){
+ // Only the reviewed application span. No data or bootloader addresses.
+ const jobs=[];
+ for(let a=0;a<appLimit;a+=512)jobs.push([48,a,null]);
+ // Keep the initial byte erased until the complete application is in place.
+ for(let page=0;page<appLimit;page+=512){
+   for(let a=page||1;a<page+512;){
+     const end=Math.min(a+28,page+512, a<appLimit-2?appLimit-2:appLimit);
+     const part=b.slice(a,end);
+     if(part.some(v=>v!==255))jobs.push([32,a,part]);
+     a=end;
+   }
+ }
+ jobs.push([32,0,b.slice(0,1)]);
+ // Replay locally and compare the complete address span before any USB write.
+ const scratch=new Uint8Array(appLimit);
+ for(const [op,a,part] of jobs){
+   if(op===48){assertion(a%512===0&&a+512<=appLimit,'Invalid page');scratch.fill(255,a,a+512)}
+   else {
+     assertion(part.length&&part.length<=28&&a+part.length<=appLimit&&(a%512)+part.length<=512,'Invalid fragment');
+     scratch.set(part,a)
+   }
+ }
+ assertion(jobs[0][1]===0&&jobs[51][1]===appLimit-512&&scratch.every((v,j)=>v===b[j]),'Local image replay failed');
+ return jobs;
+}
+
+async function verifiedJobs(image){
+  assertion(image===trial||image===continuous,'Unknown build');
+  const data=Uint8Array.from(atob(image.data),x=>x.charCodeAt(0));
+  assertion(data.length===image.length && data[0]===2 && data[1]*256+data[2]<data.length,'Invalid image layout');
+  const b=new Uint8Array(appLimit).fill(255);
+  b.set(data);
+  const c=crc(b.subarray(0,appLimit-2));
+  b[appLimit-2]=c>>8;
+  b[appLimit-1]=c;
+  assertion(!crc(b) && await digest(b)===image.digest,'Firmware integrity check failed');
+  const jobs=plan(b);
+  assertion(jobs.length===(image===trial?188:189),'Unexpected transfer length');
+  return jobs;
+}
+
+function bounded(p,ms,message){
+  let timer;
+  return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms)})]).finally(()=>clearTimeout(timer));
+}
+function reports(d,kind,id,bytes,vendor){
+  return d.collections.some(c=>(!vendor||c.usagePage>=0xff00)&&(c[kind]||[]).some(r=>
+     r.reportId===id && (!bytes || (r.items||[]).reduce((n,i)=>n+i.reportSize*i.reportCount,0)===8*bytes)));
+}
+function accepted(d,pid){
+  if(!d || d.vendorId!==vid || d.productId!==pid)return false;
+  const stock=pid===normal;
+  return (stock||pid===update) && ['inputReports','outputReports'].every(kind=>
+    reports(d,kind,stock?16:0,stock?6:32,stock));
+}
+async function open(d){
+  if(!d.opened)await bounded(d.open(),3200,'Open timed out');
+}
+async function close(d){
+  if(!d || !d.opened)return;
+  try{await bounded(d.close(),1000,'Close timed out')}catch{}
+}
+// Install the listener before sending. Ignore other senders and unrelated IDs.
+function response(d,id,bytes,parse){
+  return new Promise((resolve,reject)=>{
+    let ended=false;
+    function finish(err,val){
+      if(ended)return;
+      ended=true;clearTimeout(timer);d.removeEventListener('inputreport',recv);
+      if(err)reject(err);else resolve(val);
+    }
+    function recv(e){
+      if(e.device!==d||e.reportId!==id||!e.data)return;
+      try{
+        const v=parse(e.data);
+        if(v!==undefined)finish(null,v);
+      }catch(err){finish(err)}
+    }
+    const timer=setTimeout(()=>finish(new Error('No reply')),2700);
+    d.addEventListener('inputreport',recv);
+    try{d.sendReport(id,bytes).catch(()=>finish(new Error('Request failed')))}
+    catch{finish(new Error('Request failed'))}
+  });
+}
+function meta(d,kind){
+  if(!accepted(d,update)||!['range','version'].includes(kind))throw new Error('Unsupported metadata');
+  const command=kind==='range'?128:144;
+  const request=new Uint8Array(32);request[0]=command;
+  return response(d,0,request,a=>{
+    if(a.byteLength!==32||a.getUint8(0)!==command)return;
+    const n=a.getUint8(3);
+    if(kind==='range'){
+      if(n!==6)throw new Error('Unexpected range length');
+      const lo=a.getUint16(4,false),hi=a.getUint16(6,false),block=a.getUint16(8,false);
+      if(hi<=lo||block===0||block>hi-lo+1)throw new Error('Unexpected limits');
+      return {range:hx(lo,4)+'–'+hx(hi,4),block};
+    }
+    if(n>28)throw new Error('Unexpected version length');
+    let str='';
+    for(let i=4;i<32&&a.getUint8(i)!==0;i++)str+=String.fromCharCode(a.getUint8(i));
+    const tag=str.trim().match(/^BOT[0-9A-F]{2}\.[0-9A-F]{2}_B[0-9A-F]{4}$/i);
+    if(!tag)throw new Error('Unrecognized version format');
+    return tag[0].toUpperCase();
+  });
+}
+function field(d,k){
+  if(!accepted(d,normal)||![1,2,4].includes(k))throw new Error('Unsupported field');
+  return response(d,16,Uint8Array.of(255,129,241,k,0,0),a=>{
+    if(a.byteLength<6||a.getUint8(0)!==255)return;
+    if(a.getUint8(1)===143&&a.getUint8(2)===129&&a.getUint8(3)===241)throw new Error('Read rejected');
+    if(a.getUint8(1)!==129||a.getUint8(2)!==241||a.getUint8(3)!==k)return;
+    return [hx(a.getUint8(4)),hx(a.getUint8(5))];
+  });
+}
+async function identity(d){
+  const fw=(await field(d,1)).join('.'), build=(await field(d,2)).join(''), bl=(await field(d,4)).join('.');
+  return {fw:fw+' B'+build,full:fw+' B'+build+' / '+bl};
+}
+async function chip(d){
+ const q=new Uint8Array(32);q[0]=64;
+ return response(d,0,q,a=>{
+   assertion(a.byteLength===32 && a.getUint8(0)===64,'Chip identity query failed');
+   const n=a.getUint8(3);assertion(n>0&&n<=28,'Unexpected chip identity');
+   let str='';
+   for(let i=0;i<n;i++){const v=a.getUint8(i+4);if(!v)break;assertion(v>=32&&v<=126,'Unexpected chip identity');str+=String.fromCharCode(v)}
+   return str.trim();
+ });
+}
+
+const filter={vendorId:0x1209,productId:1,usagePage:0xff45,usage:1};
+function matches(d){
+ if(!d||d.vendorId!==filter.vendorId||d.productId!==filter.productId||d.collections?.length!==1)return false;
+ const c=d.collections[0],r=c?.inputReports?.[0];
+ return !!c&&(!c.children||!c.children.length)&&c.usagePage===filter.usagePage&&c.usage===filter.usage&&c.inputReports?.length===1&&r?.reportId===0&&
+   r.items?.reduce((v,p)=>v+p.reportSize*p.reportCount,0)===384&&c.outputReports?.length===0&&c.featureReports?.length===0;
+}
+
+let state='init', busy=false, writing=false, step=0, receiver=null, loader=null;
+let unlock=null, changed=false, stockMatched=false, switched=false, detached=false;
+let trialWritten=false, trialProof=false, trialStarted=0, dedicatedWritten=false;
+let retried=false, fault=false, writeCount=0, confirmedAt=0;
+const now=()=>performance.now();
+const choices={
+  stock:'Check receiver', enter:'Enter update mode', identify:'Check updater',
+  armTrial:'Erase Logitech & install trial', trialMeter:'Connect ETHER Meter',
+  again:'Restart completed trial', returned:'Check returning updater',
+  armFinal:'Erase trial & install continuous mode', finalMeter:'Verify ETHER Meter'
+};
+const prompts={
+  enter:'This is my only connected receiver. I have independent controls, stable power and a spare I can lose. I closed other updaters.',
+  armTrial:'I accept losing Logitech functions, pairings and possibly this receiver. I will leave it plugged in and keep setup open.',
+  armFinal:'This is the same spare that produced the readings. I accept that restoring or updating it may require other hardware.'
+};
+const phrases={armTrial:'INSTALL TRIAL',armFinal:'DEDICATE METER'};
+const stops={enter:'Cancel',armTrial:'Cancel & request stock restart',armFinal:'Leave trial installed',again:'Back to trial'};
+function controls(){
+  const code=phrases[state], check=prompts[state], button=choices[state];
+  const retry=state==='trialMeter'&&!retried&&!fault&&trialWritten;
+  main.hidden=!button;
+  main.className=code?'danger':'';
+  main.textContent=busy?'Working…':button||'';
+  main.disabled=busy||!button||!!(check&&!ok.checked)||!!(code&&(phrase.value!==code||!loader?.opened||changed));
+  el('risk').hidden=!check;
+  el('consent').textContent=check||'';
+  ok.disabled=busy||!check;
+  phrase.disabled=busy||!code;
+  el('confirmBox').hidden=!code;
+  el('code').textContent=code||'';
+  cancel.hidden=!(stops[state]||retry);
+  cancel.disabled=busy||cancel.hidden;
+  cancel.textContent=retry?'Missed the trial?':stops[state]||'';
+  el('dashboard').hidden=state!=='done';
+  el('actions').hidden=!button&&state!=='done';
+}
+function screen(next,index,tag,title,hint,note='',tone=''){
+  state=next;step=index;
+  phrase.value='';ok.checked=false;
+  el('stage').textContent=tag;
+  el('title').textContent=title;
+  el('hint').textContent=hint;
+  el('note').textContent=note;
+  el('note').hidden=!note;
+  el('panel').dataset.tone=tone;
+  el('progressBox').hidden=next!=='writing';
+  el('sampleBox').hidden=!(next==='sampling'||next==='done');
+  for(let i=0;i<4;i++)el('step'+i).dataset.progress=i<index?'done':i===index?'current':'';
+  controls();
+}
+function home(){
+  screen('stock',0,'Step 1 · Read only','Check your spare receiver',
+    'Keep only one spare connected. Choose the Logitech Unifying receiver in the USB picker. This check reads its version without changing modes.',
+    'Even the trial erases Logitech firmware. There is no automatic restore. A failed write can permanently disable the spare. Use only for private testing.');
+}
+function release(){
+  if(unlock){unlock();unlock=null}
+}
+async function claim(){
+  if(unlock)return;
+  await new Promise((resolve,reject)=>{
+    navigator.locks.request('ether-cu0007-a2-write',{ifAvailable:true},lock=>{
+      if(!lock){reject(Error('Close the other ETHER setup window.'));return}
+      return new Promise(done=>{unlock=done;resolve()});
+    }).catch(()=>reject(Error('Could not lock the setup window.')));
+  });
+}
+const isTarget=d=>accepted(d,normal)||accepted(d,update)||d.vendorId===filter.vendorId&&d.productId===filter.productId;
+async function unique(d){
+  const all=(await navigator.hid.getDevices()).filter(isTarget);
+  assertion(all.length===1&&all[0]===d&&d.opened,'Expected a single connected receiver. Check for other receivers or a mode change.');
+}
+async function select(pid){
+  const meter=pid===1;
+  const found=await navigator.hid.requestDevice({filters:[meter?filter:{vendorId:vid,productId:pid}]});
+  if(!found.length)throw new DOMException('Selection cancelled','NotFoundError');
+  const devices=found.filter(d=>meter?matches(d):accepted(d,pid));
+  assertion(devices.length===1&&!devices[0].opened,'Expected one matching, available USB interface.');
+  return devices[0];
+}
+function visible(){
+  assertion(!document.hidden&&unlock,'Setup must stay in front in a single tab.');
+}
+async function findStock(){
+  const d=await select(normal);
+  await claim();
+  receiver=d;
+  await open(d);await unique(d);
+  const observed=await identity(d);
+  log('Stock · '+observed.full);
+  assertion(observed.full===expected,'This build requires exactly '+expected+'. Do not downgrade or force a match.');
+  stockMatched=true;
+  screen('enter',0,'Stock match · 046D:C52B','Version matches the prototype',
+    '12.03 B0025 / 02.15. The next step asks the receiver to switch to its existing USB updater. You will check the hardware before deciding whether to erase.',
+    'Anything paired to the receiver will stop working in update mode. Keep the same spare in the same port for the entire session.');
+}
+async function enter(){
+  const d=receiver;
+  assertion(ok.checked&&stockMatched&&d?.opened&&!switched,'Check the spare first.');
+  await unique(d);
+  assertion((await identity(d)).full===expected,'The stock version changed.');
+  await unique(d);visible();
+  assertion(ok.checked&&d===receiver&&d.opened,'Stock confirmation expired.');
+  log('Stock fields rechecked. Requesting update mode.');
+  switched=true;
+  try{await bounded(d.sendReport(16,Uint8Array.of(255,128,240,73,67,80)),3000,'Mode request timed out')}
+  catch{log('Mode transfer unconfirmed. Verify the new interface.')}
+  await close(d);receiver=null;
+  await pause(1600);
+  screen('identify',0,'Check hardware · No erase yet','Choose the Logitech updater',
+    'Select the same spare under its new USB name. If the picker is empty, cancel, wait ten seconds for Windows and try this check again.',
+    'Keep this tab open. Do not plug in another receiver.');
+}
+function checkLink(d){
+  assertion(d&&loader===d&&d.opened&&accepted(d,update)&&!changed&&unlock,'Updater changed or disconnected.');
+}
+async function board(d){
+  checkLink(d);await unique(d);
+  const info=await meta(d,'range');
+  assertion(info.range==='0000–67FF'&&info.block===512,'Application range or block size does not match.');
+  assertion(await meta(d,'version')===exactLoader,'Updater version does not match the original receiver.');
+  assertion(await chip(d)===exactChip,'Chip does not match the original receiver.');
+  await unique(d);checkLink(d);
+}
+async function checkUpdater(){
+  const action=state;
+  assertion(stockMatched&&switched&&!fault&&!dedicatedWritten,'No verified stock session.');
+  if(action==='returned')assertion(trialProof&&trialWritten&&detached,'No completed trial.');
+  if(action==='again')assertion(trialWritten&&!retried&&!trialProof,'Restart unavailable.');
+  const d=await select(update);
+  loader=d;changed=false;
+  await open(d);
+  el('hint').textContent='Reading the updater, chip and application range twice. Keep this tab open.';
+  await board(d);await pause(2600);await board(d);visible();
+  log('Checked twice · 046D:AAAA · '+exactLoader+' · '+exactChip+' · 0000–67FF / 512');
+  if(action==='again'){
+    retried=true;
+    log('Requesting a restart of the completed trial. No erase.');
+    await reboot(true);
+    return;
+  }
+  const first=action==='identify';
+  assertion(first?!trialWritten:action==='returned'&&trialProof,'Wrong setup stage.');
+  confirmedAt=now();
+  if(first)screen('armTrial',1,'Ready · A2.1 / 3,602 bytes','Replace Logitech with the trial?',
+    'The updater and nRF24LU1+ rev. A match. The trial measures for about 90 seconds, then requests update mode. This tab must stay open for the next step.',
+    'The 90-second timer does not restore Logitech. The trial replaces the receiver application and may leave the spare unusable.','warn');
+  else screen('armFinal',2,'Ready · 3,630 bytes','Keep measuring continuously?',
+    'The trial returned real reports and the updater matches again. You can stop here with the trial installed or erase it and dedicate this receiver to ETHER.',
+    'Continuous mode removes the normal return timer. We could not reliably return the original meter to update mode from Windows. Treat this as permanent.','warn');
+}
+async function restart(d){
+  checkLink(d);
+  const request=new Uint8Array(32);request[0]=112;
+  try{await bounded(d.sendReport(0,request),3200,'Restart timed out');log('Restart requested. Startup unconfirmed.')}
+  catch{log('Restart response uncertain. A USB disconnect can interrupt the response.')}
+  await close(d);loader=null;
+}
+function inviteMeter(first){
+  screen(first?'trialMeter':'finalMeter',first?1:3,first?'Trial · 1209:0001':'Live check · 1209:0001',
+    first?'Connect the trial now':'Verify the continuous meter',
+    first?'Choose ETHER Meter promptly. The timer runs from startup. Leave this tab open through the trial and wait for it to disconnect.':
+    'Choose ETHER Meter to verify live reports. After verification, use the dashboard to confirm operation beyond 90 seconds.',
+    'A transfer acknowledgement cannot confirm startup or flash contents. If Windows needs time, retry only the connection.');
+}
+async function reboot(first){
+  if(first){trialStarted=now();detached=false}
+  await restart(loader);
+  inviteMeter(first);
+}
+async function program(){
+  const first=state==='armTrial', d=loader, image=first?trial:continuous;
+  const allowed=()=>{
+    checkLink(d);visible();
+    assertion(stockMatched&&switched&&!fault&&!dedicatedWritten,'Ineligible setup session.');
+    assertion(first?(!trialWritten&&writeCount===0):(trialWritten&&trialProof&&detached&&writeCount===1),'Trial verification required.');
+    assertion(state===(first?'armTrial':'armFinal')&&ok.checked&&phrase.value===phrases[state],'Confirmation changed.');
+    assertion(now()-confirmedAt<180000,'Confirmation expired. Recheck this updater.');
+  };
+  allowed();
+  const jobs=await verifiedJobs(image);
+  await board(d);allowed();
+  writing=true;writeCount++;
+  screen('writing',first?1:2,'USB transfer · Do not interrupt',first?'Installing the trial':'Installing continuous mode',
+    'Keep this tab open, the receiver connected and Windows awake. Do not switch tabs or start another updater.');
+  log('Programming '+(first?'A2.1':'continuous')+' · '+jobs.length+' operations');
+  let done=0;
+  for(const [op,addr,part] of jobs){
+    checkLink(d);
+    const erase=op===48;
+    assertion(erase?done<52&&addr===done*512&&addr+512<=appLimit:
+      op===32&&done>=52&&addr>=0&&(addr>0||done===jobs.length-1&&part.length===1)&&
+      part.length>0&&part.length<=28&&addr+part.length<=appLimit&&addr%512+part.length<=512,'Transfer stopped at an invalid boundary.');
+    const pkt=new Uint8Array(32);
+    pkt[0]=op;pkt[1]=addr>>>8;pkt[2]=addr&255;pkt[3]=erase?1:part.length;
+    if(part)pkt.set(part,4);
+    el('progress').value=done/jobs.length;
+    el('counts').textContent=(erase?'Erasing':'Writing')+' · '+done+' / '+jobs.length+' acknowledged';
+    try{
+      await response(d,0,pkt,a=>{
+        assertion(a.byteLength===32&&a.getUint8(0)===op,'Unexpected acknowledgement.');
+        return true;
+      });
+    }catch(e){log('Stopped · '+done+' of '+jobs.length+' acknowledged');throw e}
+    ++done;
+    if(done===52)log('All 52 application erases acknowledged.');
+  }
+  checkLink(d);
+  el('progress').value=1;
+  log('All '+done+' operations acknowledged. No flash readback.');
+  if(first)trialWritten=true;else dedicatedWritten=true;
+  await reboot(first);
+  writing=false;
+}
+
+// Accept only the input-only V2 meter. Wait for three ordered measurements.
+// Status, repeated reports and a successful open cannot count as measurements.
+function monitor(d,first){
+  return new Promise((resolve,reject)=>{
+    let timer,limit,ended=false,last=-1,run=0,count=0,hits=0,verified=false;
+    const bars=Array.from({length:42},()=>document.createElement('i'));
+    el('bars').replaceChildren(...bars);
+    el('sweeps').textContent='Waiting for readings';
+    el('hits').textContent='';
+    const finish=err=>{
+      if(ended)return;
+      ended=true;
+      clearTimeout(timer);clearTimeout(limit);
+      navigator.hid.removeEventListener('disconnect',gone);
+      d.removeEventListener('inputreport',input);
+      if(err)reject(err);else resolve();
+    };
+    const fail=reason=>finish(Error(reason));
+    const gone=e=>{
+      if(e.device!==d)return;
+      if(first&&verified&&now()-trialStarted>=75000){
+        detached=true;
+        log('Trial meter disconnected after valid readings.');
+        finish();
+      }else fail('Meter disconnected early. No further write is allowed.');
+    };
+    function watch(){
+      clearTimeout(timer);
+      timer=setTimeout(()=>fail('The meter stopped reporting. Save the log.'),8000);
+    }
+    function input(e){
+      if(ended||e.device!==d)return;
+      try{
+        const a=e.data;
+        assertion(e.reportId===0&&a?.byteLength===48,'Unexpected report size.');
+        const b=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);
+        assertion(b[0]===69&&b[2]===1,'Unexpected meter format.');
+        if(b[1]===83){
+          assertion(!b.subarray(7).some(Boolean),'Malformed status report.');
+          assertion(!b[3],'Sensor fault '+b[3]+' · register 0x'+hx(b[4])+' · expected 0x'+hx(b[5])+' · received 0x'+hx(b[6]));
+          assertion(!count&&!b.subarray(4).some(Boolean),'Unexpected meter reset.');
+          el('sweeps').textContent='Radio starting';
+          return;
+        }
+        assertion(b[1]===84&&b[4]===16&&b[5]===42&&!b.subarray(6).some(n=>n>16),'Invalid sweep.');
+        if(b[3]===last)return;
+        run=last>=0&&b[3]===((last+1)&255)?run+1:1;
+        last=b[3];count++;watch();
+        const total=b.subarray(6).reduce((v,n)=>v+n,0);
+        hits+=total;
+        el('hits').textContent=total+' / 672 hits';
+        el('sweeps').textContent=count+' sweeps';
+        bars.forEach((bar,i)=>bar.style.height=(b[6+i]*6.25)+'%');
+        if(verified||run<3)return;
+        verified=true;
+        log((first?'Trial':'Continuous')+' · three consecutive sweeps confirmed · '+hits+' hits in '+count+' sweeps. RF accuracy unverified.');
+        if(!first){finish();return}
+        el('title').textContent='Trial readings received';
+        el('hint').textContent='Keep the receiver plugged in. The trial should switch back to the updater at about 90 seconds from startup. Wait for the next prompt.';
+      }catch(err){finish(err)}
+    }
+    watch();
+    limit=setTimeout(()=>fail('Verification timed out. No further write is allowed.'),first?135000:15000);
+    navigator.hid.addEventListener('disconnect',gone);
+    d.addEventListener('inputreport',input);
+  });
+}
+async function connectMeter(){
+  const first=state==='trialMeter';
+  assertion(first?trialWritten&&!dedicatedWritten:dedicatedWritten,'No matching completed transfer.');
+  const d=await select(1);
+  try{
+    await open(d);await unique(d);
+    screen('sampling',first?1:3,first?'Trial · Live hardware':'Continuous · Live hardware',
+      'Checking meter reports','Waiting for three consecutive measurements. Zero hits are valid.');
+    await monitor(d,first);
+  }finally{await close(d)}
+  if(first){
+    assertion(detached,'Trial disconnect unconfirmed.');
+    trialProof=true;
+    screen('returned',2,'Trial complete · No automatic write','Check the returning updater',
+      'Keep the same spare connected. Choose the Logitech updater again. This checks the device and presents the optional continuous build.',
+      'The trial remains installed. The original receiver function has not been restored.');
+  }else{
+    release();
+    screen('done',3,'Meter verified · USB released','Live reports received',
+      'Open ETHER V2, click Connect meter and choose ETHER Meter. Leave the dashboard running for two minutes and check that the sweep count keeps rising.',
+      'This confirms startup. The meter reports threshold hits, without device identities or signal power in dBm.','good');
+  }
+}
+async function back(){
+  if(state==='trialMeter'){
+    screen('again',1,'Completed trial only · No write','Wait for the trial to end',
+      'After about 90 seconds from startup, choose the returning updater. This requests one restart of the fully acknowledged trial. Connect promptly afterward.',
+      'Use the same spare. Never restart an interrupted transfer.');
+    return;
+  }
+  if(state==='again'){inviteMeter(true);return}
+  if(state==='enter'){
+    await close(receiver);receiver=null;stockMatched=false;release();home();return;
+  }
+  const first=state==='armTrial';
+  assertion(first||state==='armFinal','Cancel unavailable.');
+  if(first){
+    assertion(!writeCount,'A write has already started.');
+    await board(loader);
+    log('Cancelled before erase. Requesting stock restart.');
+    await restart(loader);
+  }else{await close(loader);loader=null}
+  release();
+  screen('stopped',step,'Stopped','Cancelled before erase',first?
+    'No firmware was written. Stock restart requested. Confirm the receiver in Windows.':
+    'The trial remains installed in update mode. No continuous write was requested.');
+}
+const actions={stock:findStock, enter, identify:checkUpdater,armTrial:program,trialMeter:connectMeter,
+  again:checkUpdater,returned:checkUpdater,armFinal:program,finalMeter:connectMeter};
+async function run(action){
+  if(busy||!action||fault)return;
+  busy=true;controls();
+  try{await action()}
+  catch(e){
+    const why=e.name==='NotFoundError'?'No matching device selected.':String(e.message||'USB request failed.').slice(0,190);
+    log('Stopped · '+why);
+    el('details').open=true;
+    if(writing){
+      fault=true;
+      screen('halt',step,'Transfer interrupted','Stop and keep this spare connected',
+        'Leave the PC awake. Save the session log. Do not unplug, restart, retry or run another updater. The application may be incomplete.',why,'warn');
+      writing=false;
+    }else if(e.name==='NotFoundError'&&choices[state]&&!phrases[state]){
+      el('note').textContent=why+' Wait ten seconds for Windows. Retry only the current picker.';
+      el('note').hidden=false;
+      return;
+    }else if(state==='stock'||(state==='enter'&&!switched)){
+      await close(receiver);receiver=null;stockMatched=false;release();home();
+      el('title').textContent='Stock check stopped';
+      el('note').textContent=why+' No erase or mode switch was requested.';
+      return;
+    }else if((state==='armTrial'||state==='armFinal')&&why.startsWith('Confirmation expired')){
+      await close(loader);loader=null;
+      screen(trialWritten?'returned':'identify',step,'No new erase','Confirmation expired',
+        'Check the same update interface again. No new erase was requested.');
+      return;
+    }else if(!fault&&(state==='trialMeter'||state==='finalMeter')&&e.message!=='Expected one matching, available USB interface.'){
+      el('note').textContent=why+' Check that other tabs are closed. Retry only the meter connection.';
+      el('note').hidden=false;
+      return;
+    }else{
+      fault=true;
+      screen('halt',step,'Stopped · Save the session log','Setup could not verify the next step',
+        'Leave the spare connected. No further write is allowed. Save the log and check the last USB identity. Do not repeat a completed installation.',why,'warn');
+    }
+    await close(loader);loader=null;await close(receiver);receiver=null;release();
+  }finally{busy=false;controls()}
+}
+main.onclick=()=>{if(!main.disabled&&!main.hidden)run(actions[state])};
+cancel.onclick=()=>{if(!cancel.disabled&&!cancel.hidden)run(back)};
+ok.onchange=controls;phrase.oninput=controls;
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(el('log').textContent);el('copy').textContent='Copied'}
+  catch{const r=document.createRange();r.selectNodeContents(el('log'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);el('copy').textContent='Press Ctrl+C'}
+};
+el('save').onclick=()=>{
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([el('log').textContent+'\n'],{type:'text/plain'}));
+  a.href=url;a.download='ETHER-setup-'+Date.now()+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+window.addEventListener('beforeunload',e=>{
+  if(writing||unlock&&switched&&!dedicatedWritten){e.preventDefault();e.returnValue=''}
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+async function start(){
+  controls();
+  try{
+    assertion(window.top===window&&location.protocol==='file:','Extract the ZIP and open this local file directly.');
+    assertion(/^Win/i.test(navigator.platform)&&window.isSecureContext&&navigator.hid?.requestDevice&&
+      navigator.hid?.getDevices&&navigator.locks?.request&&window.crypto?.subtle,'Use desktop Chrome or Edge on Windows with WebHID enabled.');
+    for(const image of [trial,continuous]){
+      const jobs=await verifiedJobs(image);
+      log((image===trial?'A2.1':'Continuous')+' · '+image.length+' bytes · SHA-256, checksum and '+jobs.length+' operations verified locally.');
+    }
+    navigator.hid.addEventListener('disconnect',e=>{
+      if(e.device===receiver&&!switched&&!busy){
+        log('Stock receiver disconnected. Start again.');
+        receiver=null;stockMatched=false;release();home();
+      }
+      if(e.device===loader){
+        changed=true;
+        log('Updater disconnected.');
+        if(!busy&&phrases[state]){
+          fault=true;
+          release();
+          screen('halt',step,'Connection lost','Confirmation cancelled','The updater disconnected before the write. No new erase was requested. Save the log.','','warn');
+        }
+      }
+    });
+    home();
+  }catch(e){
+    screen('halt',0,'No USB access','Setup unavailable',e.message,'Use the original, extracted copy. Do not override browser security settings.','warn');
+  }
+}
+start();
+})();
+</script>
+</body>
+</html>

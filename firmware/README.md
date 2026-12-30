@@ -4,6 +4,8 @@ This directory contains a continuous, receive-only C reference for the Nordic nR
 
 **This is a compile and link project. It does not convert a factory receiver.** The build script uses a temporary directory, reports memory use and removes the output. It has no USB, flash or update operation. A device that cannot start its new application may be permanently unusable.
 
+For the archived images used on the prototype, see the separate [experimental Windows installer](../docs/windows.md). It needs neither of the developer tools below. Do not substitute the output of this reference build.
+
 ## What to install on Windows
 
 | Tool | Purpose |
@@ -55,7 +57,7 @@ The first command uses `cc` or the executable specified by `CC`. It runs checks 
 
 Those byte counts apply to particular builds. The reference also linked under SDCC 4.5.0 with 3,424 code bytes. Different compiler versions can change layout.
 
-**Why the difference?** The original timing and timer edits were made after compilation. This version expresses the radio changes in C and implements continuous operation directly. The board code retains the short startup clock and watchdog servicing. It omits the private trial timeout, updater handoff and board-specific restart path. There is no processor instruction patcher, vendor firmware, ready-to-flash binary or bundled compiler here. The public reference is a separate implementation of that behavior, with no claim of binary equivalence or safe deployment on the original dongle.
+**Why the difference?** The original timing and timer edits were made after compilation. This version expresses the radio changes in C and implements continuous operation directly. The board code retains the short startup clock and watchdog servicing. It omits the private trial timeout, updater handoff and board-specific restart path. This source directory contains no installer or ready-to-flash binary. The separate setup page embeds the two archived ETHER builds. The public reference is a separate implementation of that behavior, with no claim of binary equivalence or safe deployment on the original dongle.
 
 ## Read the source in this order
 

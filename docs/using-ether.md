@@ -17,6 +17,8 @@ The graph’s selected time window, the baseline’s recent comparison and the c
 
 ## Connect a working meter
 
+If the spare still runs Logitech firmware, check the [experimental Windows setup](windows.md) first. Skip that step on an existing meter.
+
 1. Use desktop Chrome or Edge on Windows with the PC awake. Plug in a receiver that **already runs ETHER**. Keep other ETHER tabs closed.
 2. Open `ETHER-v2.html`. If it does not reconnect, select **Connect meter**, choose **ETHER Meter** and confirm. Grant access only to the intended prototype.
 3. Watch for **Live** and an increasing sweep count. Allow roughly a minute of normal activity for a new baseline. Keep the receiver in one position.
@@ -37,7 +39,7 @@ Get-PnpDevice -PresentOnly |
 
 | Windows result | Meaning |
 | --- | --- |
-| `046D:C52B` | Stock receiver identity. Use replay or an existing ETHER meter. |
+| `046D:C52B` | Stock receiver identity. Check [Windows compatibility](windows.md#check-the-receiver) for a spare. The dashboard cannot read it yet. |
 | `046D:AAAA` | Update interface observed in the original project. It cannot provide measurements. Leave any active update undisturbed. |
 | `1209:0001` | Shared private test ID. Check for the intended HID collection and valid measurements. A match alone cannot identify the device. |
 | No match | Check the cable or port and Device Manager. A USB error or missing interface needs separate diagnosis. |

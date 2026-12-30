@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0 · 2026-12-30
+
+- Added an experimental Windows setup page for the original C-U0007 profile. The setup checks the stock version, verifies the update interface, installs the archived A2.1 trial and requires valid measurements before offering the dedicated build.
+- Added [setup instructions and image fingerprints](docs/windows.md), plus offline installer regression tests. The combined setup has only been simulated. Firmware replacement may permanently disable a receiver.
+- The V2 dashboard and the C reference are unchanged. The package version is separate from the A2.1 trial firmware.
+
 ## 2.0.0 · 2026-12-30
 
 First packaged source release of the ETHER V2 dashboard. Version numbers here track the repository. The prototype firmware used its own A-series names.

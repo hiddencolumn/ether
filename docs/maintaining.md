@@ -10,7 +10,7 @@ Use this guide to publish a new GitHub repository. If you only want to try the m
 | About | A local 2.4 GHz radio activity monitor built from a spare Logitech receiver. Single-file WebHID dashboard, CSV replay and an 8051 C firmware reference. |
 | Topics | `webhid`, `radio-frequency`, `embedded-c`, `nrf24lu1p`, `8051`, `sdcc`, `usb-hid`, `data-visualization`, `hardware-hacking` |
 | Default branch | `main` |
-| Initial release | `v2.0.0` · ETHER V2 |
+| Suggested release | `v2.1.0` · ETHER V2 with experimental Windows setup |
 | License | MIT, with the notice in [LICENSE](../LICENSE) |
 
 A website is optional. GitHub's file view displays the HTML source. Point first-time users to the downloadable release and the **Open CSV** walkthrough. The original receiver photo is in [the build story](build-story.md).
@@ -21,7 +21,7 @@ Install [Git for Windows](https://git-scm.com/downloads/win) and, for the CLI ro
 
 ### Git bundle
 
-This preserves the commits and the annotated release tag. The bundle works offline.
+The original bundle preserves the initial source-only dashboard release. It predates Windows setup. For the installer, use the current project ZIP or clone the public repository.
 
 ```powershell
 git clone .\ETHER-v2.bundle ether
@@ -44,7 +44,7 @@ git add --all
 git diff --cached --stat
 git diff --cached --check
 git commit -m "Release ETHER V2 dashboard and firmware reference"
-git tag -a v2.0.0 -m "ETHER V2"
+git tag -a v2.1.0 -m "ETHER V2 with experimental Windows setup"
 ```
 
 ## 2. Review before sharing
@@ -62,7 +62,7 @@ Authenticate with GitHub CLI if needed. Confirm the active account and edit the 
 gh auth login
 gh auth status
 gh repo create hiddencolumn/ether --private --source=. --remote=origin --push --description "A local 2.4 GHz radio activity monitor built from a spare Logitech receiver. Single-file WebHID dashboard, CSV replay and an 8051 C firmware reference."
-git push origin v2.0.0
+git push origin v2.1.0
 gh repo view --web
 ```
 
@@ -71,7 +71,7 @@ gh repo view --web
 ```powershell
 git remote add origin https://github.com/hiddencolumn/ether.git
 git push -u origin main
-git push origin v2.0.0
+git push origin v2.1.0
 ```
 
 ## 4. Review the rendered repository and release
@@ -80,13 +80,13 @@ git push origin v2.0.0
 2. Add the topics in **About**. Enable issues and decide whether to enable Discussions for build questions. Enable private vulnerability reporting and secret protection where available. Dependabot is configured for monthly GitHub Actions updates.
 3. For a public launch, review collaborators, history and Actions logs. Change visibility in **Settings → General → Danger Zone** only when you intend to share every tracked revision publicly. GitHub settings vary by account and plan.
 4. Apply a ruleset on `main` when available. Block force pushes and branch deletion. Require passing **Dashboard and host simulations** and **SDCC link check** after the workflow has run. For a solo project, avoid requiring a second reviewer until one is available. Protect release tags from accidental changes.
-5. Draft a release from `v2.0.0`. Use the [changelog](../CHANGELOG.md) and the text below. GitHub generates a source ZIP. An additional `ETHER-v2.html` asset is convenient for existing meter owners. Include the two example CSVs alongside it. Review the files before publishing. Never attach a compiled device image to this release.
+5. Draft a release from the reviewed tag. Confirm that its commit contains the Windows setup page before using the text below. Use the [changelog](../CHANGELOG.md) and the text below. GitHub generates a source ZIP. An additional `ETHER-v2.html` asset is convenient for existing meter owners. Include the two example CSVs alongside it. Review the files before publishing. For Windows setup, keep the installer and dashboard together, publish the matching file digests and include the same experimental hardware warning as the [Windows guide](windows.md). Never attach raw firmware dumps, older debugging installers or third-party firmware.
 
 ### Suggested release text
 
 > ETHER V2 brings a 2.4 GHz radio activity meter into a single local HTML file. Download the source ZIP, extract it, open ETHER-v2.html and choose Open CSV to replay the included recordings.
 >
-> The real sample contains 1,534 sweeps from the original receiver. The synthetic sample lets you trigger a known alert. Live mode requires an existing ETHER Meter. The C reference is provided for development and offline verification. This release includes no stock receiver installer.
+> The real sample contains 1,534 sweeps from the original receiver. The synthetic sample lets you trigger a known alert. Live mode requires an existing ETHER Meter. The C reference is provided for development and offline verification. For one exact C-U0007 profile the ZIP also includes an experimental, two-stage installer. Both builds worked on one device. The combined wizard has been simulated only. Even the trial can permanently disable a receiver.
 
 ## Future versions
 
