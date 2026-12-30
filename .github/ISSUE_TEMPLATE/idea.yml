@@ -1,0 +1,22 @@
+name: Idea or experiment
+description: Propose a feature, compatible sensor or repeatable experiment.
+title: "[Idea] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What question should ETHER help answer?
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: How would you test it?
+      description: Include the comparison, what stays constant and the limits of the result.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: What hardware or data is needed?
+      description: Prefer a public example or synthetic data. Leave out private recordings.

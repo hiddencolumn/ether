@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.html text eol=lf
+*.csv text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.mjs text eol=lf
+*.md text eol=lf

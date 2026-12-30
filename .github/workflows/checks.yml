@@ -1,0 +1,43 @@
+name: ETHER checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Dashboard and host simulations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Run dashboard regression tests
+        run: node --test tests/dashboard.test.mjs
+      - name: Run simulated firmware loop
+        run: node tools/firmware.mjs
+      - name: Summarize both recordings
+        run: |
+          node tools/summarize.mjs examples/first-session.csv
+          node tools/summarize.mjs examples/step-change.csv
+
+  target:
+    name: SDCC link check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install distribution SDCC
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y sdcc sdcc-libraries
+      - name: Cross-compile and link without hardware
+        run: node tools/firmware.mjs --sdcc
